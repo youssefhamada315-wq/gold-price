@@ -5,38 +5,28 @@ import axios from "axios";
 const app = express();
 app.use(cors());
 
-let lastGold = 0;
-
-// 🔥 GOLD (proxy layer)
+// 💰 GOLD (Real working API)
 app.get("/gold", async (req, res) => {
   try {
-    const response = await axios.get(
-      "https://m.netdania.com/commodities/xauusd/idc"
-    );
+    const r = await axios.get("https://api.metals.live/v1/spot/gold");
 
-    const html = response.data;
-
-    // استخراج سعر تقريبي (fallback-safe)
-    const match = html.match(/([0-9]{3,5}\.?[0-9]*)/g);
-
-    let price = match ? parseFloat(match[0]) : lastGold;
-
-    lastGold = price;
+    const price = r.data[0][1]; // أهم سطر
 
     res.json({ price });
-  } catch {
-    res.json({ price: lastGold });
-  }
-});
-
-// 💵 USD API
-app.get("/usd", async (req, res) => {
-  try {
-    const r = await axios.get("https://open.er-api.com/v6/latest/USD");
-    res.json({ price: r.data.rates.EGP });
-  } catch {
+  } catch (e) {
     res.json({ price: 0 });
   }
 });
 
-app.listen(3000, () => console.log("🔥 Server running on port 3000"));
+// 💵 USD / EGP
+app.get("/usd", async (req, res) => {
+  try {
+    const r = await axios.get("https://open.er-api.com/v6/latest/USD");
+
+    res.json({ price: r.data.rates.EGP });
+  } catch (e) {
+    res.json({ price: 0 });
+  }
+});
+
+app.listen(3000, () => console.log("Server running"));
