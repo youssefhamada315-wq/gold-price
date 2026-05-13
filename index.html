@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gold Live Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <h1>📊 LIVE MARKET DASHBOARD</h1>
+
+  <!-- GOLD -->
+  <div class="card">
+    <h2>Gold XAU/USD</h2>
+
+    <div class="grid">
+      <div class="box" id="buyBox">
+        <p>BUY</p>
+        <h1 id="buyPrice">0</h1>
+        <span id="buyArrow">→</span>
+      </div>
+
+      <div class="box" id="sellBox">
+        <p>SELL</p>
+        <h1 id="sellPrice">0</h1>
+        <span id="sellArrow">→</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- USD -->
+  <div class="card">
+    <h2>USD / EGP</h2>
+    <h1 id="usdPrice">0</h1>
+  </div>
+
+  <p id="status">Connecting...</p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

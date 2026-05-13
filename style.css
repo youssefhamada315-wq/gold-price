@@ -1,0 +1,62 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #05070f;
+  color: white;
+  text-align: center;
+}
+
+.app {
+  width: 90%;
+  max-width: 600px;
+  margin: auto;
+}
+
+h1 {
+  color: gold;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(255,215,0,0.1);
+}
+
+.grid {
+  display: flex;
+  justify-content: space-between;
+}
+
+.box {
+  width: 48%;
+  padding: 15px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+h1 {
+  font-size: 42px;
+}
+
+.up {
+  color: #00ff88;
+  text-shadow: 0 0 10px #00ff88;
+}
+
+.down {
+  color: #ff2d2d;
+  text-shadow: 0 0 10px #ff2d2d;
+}
+
+.flash {
+  animation: flash 0.3s;
+}
+
+@keyframes flash {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
